@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DKZcloud - Folder Access</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="settings.css">
+  <link rel="stylesheet" href="folder-access.css">
+  <script defer src="config.js"></script>
+  <script defer src="folder-access.js"></script>
+</head>
+
+<body class="dkz-settings-page dkz-folder-access-page">
+  <div class="dkz-settings">
+    <div class="dkz-settings-container dkz-folder-access-container">
+      <div class="dkz-settings-card dkz-folder-access-card">
+        <div class="dkz-settings-header">
+          <h1 class="dkz-settings-title" data-i18n="fa_title">Folder Access</h1>
+          <button class="dkz-settings-close" id="faCloseBtn" aria-label="Close">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <section class="fa-section">
+          <h2 class="fa-section-title" data-i18n="fa_create_user">Create User</h2>
+          <form id="faCreateUserForm" class="fa-grid">
+            <div class="fa-input">
+              <label for="faUsername" data-i18n="fa_username">Username</label>
+              <input type="text" id="faUsername" data-i18n-placeholder="fa_username_ph" placeholder="Username"
+                autocomplete="off" value="" required>
+            </div>
+            <div class="fa-input">
+              <label for="faPassword" data-i18n="fa_password">Password</label>
+              <input type="password" id="faPassword" data-i18n-placeholder="fa_password_ph" placeholder="Password"
+                autocomplete="new-password" value="" required>
+            </div>
+            <div class="fa-input">
+              <label for="faFullName" data-i18n="fa_full_name">Full name (optional)</label>
+              <input type="text" id="faFullName" data-i18n-placeholder="fa_full_name_ph"
+                placeholder="Full name (optional)">
+            </div>
+            <div class="fa-input">
+              <label for="faRole" data-i18n="fa_role">Role</label>
+              <select id="faRole" disabled>
+                <option value="user">user</option>
+              </select>
+            </div>
+          </form>
+          <div class="fa-actions">
+            <button class="fa-btn-primary" id="faCreateUserBtn" type="button"
+              data-i18n="fa_create_user_btn">Create User</button>
+          </div>
+        </section>
+
+        <section class="fa-section">
+          <h2 class="fa-section-title" data-i18n="fa_select_user">Select User</h2>
+          <div class="fa-row">
+            <select id="faUserSelect" class="fa-select"></select>
+            <button class="fa-btn-secondary" id="faRefreshBtn" type="button"
+              data-i18n="fa_refresh">Refresh</button>
+            <button class="fa-btn-danger" id="faDeleteUserBtn" type="button"
+              data-i18n="fa_delete_user_btn">Delete</button>
+          </div>
+        </section>
+
+        <section class="fa-section">
+          <h2 class="fa-section-title" data-i18n="fa_folder_permissions">Folder Permissions</h2>
+          <div class="fa-row fa-row-end">
+            <button class="fa-btn-ghost" id="faSelectAllRead" type="button"
+              data-i18n="fa_select_all_read">Select All Read</button>
+            <button class="fa-btn-ghost" id="faSelectAllWrite" type="button"
+              data-i18n="fa_select_all_write">Select All Write</button>
+          </div>
+          <div class="fa-list" id="faFolderList">
+            <div class="fa-empty" data-i18n="fa_select_user_hint">Select a user to load folder access.</div>
+          </div>
+        </section>
+
+        <section class="fa-section fa-section-end">
+          <button class="fa-btn-primary" id="faSaveBtn" type="button" data-i18n="fa_save">Save</button>
+        </section>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

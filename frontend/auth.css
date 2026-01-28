@@ -1,0 +1,465 @@
+/* 
+   DKZcloud Auth Module Styles
+   Fully namespaced under .dkz-auth and .dkz-auth-page
+*/
+
+.dkz-auth-page {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #111;
+    /* Solid dark fallback */
+    min-height: 100dvh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.dkz-auth-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.dkz-auth__bgVideo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.dkz-auth {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    /* Handled by wrapper if height is tiny */
+}
+
+.dkz-auth-container {
+    width: 100%;
+    max-width: 440px;
+    margin: auto;
+    animation: dkzFadeInUp 0.8s ease-out;
+}
+
+.dkz-auth-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    color: #1b1b1b;
+    text-align: left;
+    position: relative;
+}
+
+/* Header & Language Selector */
+.dkz-auth-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+    position: relative;
+    z-index: 100;
+    gap: 12px;
+}
+
+.dkz-auth-lang-selector {
+    position: relative;
+}
+
+.dkz-lang-btn {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 20px;
+    color: #1b1b1b;
+    font-size: 11px;
+    padding: 6px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.3s;
+    white-space: nowrap;
+}
+
+.dkz-lang-btn:hover {
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.dkz-arrow-down {
+    border: solid #1b1b1b;
+    border-width: 0 1.5px 1.5px 0;
+    display: inline-block;
+    padding: 2px;
+    transform: rotate(45deg);
+    -webkit-transform: rotate(45deg);
+}
+
+.dkz-lang-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 12px;
+    list-style: none;
+    padding: 8px 0;
+    margin: 0;
+    width: 120px;
+    display: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.dkz-lang-dropdown.show {
+    display: block;
+}
+
+.dkz-lang-dropdown li {
+    padding: 8px 16px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+    color: #1b1b1b;
+}
+
+.dkz-lang-dropdown li:hover {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+.dkz-auth-title {
+    font-size: clamp(24px, 5vw, 32px);
+    font-weight: 700;
+    margin: 0;
+}
+
+.dkz-auth-subtitle {
+    font-size: 14px;
+    font-weight: 300;
+    margin: 0 0 32px 0;
+    opacity: 0.85;
+    color: #2b2b2b;
+}
+
+.dkz-auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Inputs */
+.dkz-auth-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.dkz-auth-icon {
+    position: absolute;
+    left: 16px;
+    display: flex;
+    align-items: center;
+    z-index: 1;
+    pointer-events: none;
+}
+
+ 
+
+.dkz-auth-input-group input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 14px;
+    padding: 16px 16px 16px 48px;
+    color: #1b1b1b;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    backdrop-filter: blur(4px);
+}
+
+.dkz-auth-input-group input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.dkz-auth-input-group input:-webkit-autofill,
+.dkz-auth-input-group input:-webkit-autofill:hover,
+.dkz-auth-input-group input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #1b1b1b !important;
+    -webkit-box-shadow: 0 0 0px 1000px rgba(255, 255, 255, 0.95) inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+    backdrop-filter: blur(14px);
+}
+
+.dkz-auth-input-group input::placeholder {
+    color: rgba(0, 0, 0, 0.5);
+}
+
+.dkz-auth-toggle-password {
+    position: absolute;
+    right: 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    opacity: 0.7;
+}
+
+.dkz-auth-toggle-password img {
+    width: 20px;
+    height: 20px;
+    filter: brightness(0) saturate(100%) contrast(200%);
+}
+
+/* Checkbox */
+.dkz-auth-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    user-select: none;
+    color: #1b1b1b;
+}
+
+.dkz-auth-checkbox input {
+    display: none;
+}
+
+.dkz-auth-checkbox .checkmark {
+    width: 18px;
+    height: 18px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 4px;
+    position: relative;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.dkz-auth-checkbox input:checked+.checkmark {
+    background: #4caf50;
+    border-color: #4caf50;
+}
+
+.dkz-auth-checkbox input:checked+.checkmark::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 12px;
+}
+
+/* Primary Button */
+.dkz-auth-btn-primary {
+    background: linear-gradient(90deg, #578dff 0%, #0088ff 50%, #3b72e7 100%);
+    border: none;
+    border-radius: 16px;
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 80, 255, 0.3);
+    margin: 10px 0;
+}
+
+.dkz-auth-btn-primary:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 6px 20px rgba(0, 80, 255, 0.35);
+}
+
+.dkz-auth-btn-primary:active {
+    transform: translateY(0);
+    filter: brightness(0.9);
+}
+
+.dkz-auth-error {
+    color: #ff5252;
+    font-size: 13px;
+    text-align: center;
+    min-height: 18px;
+}
+
+.dkz-auth-creator {
+    text-align: center;
+    font-size: 11px;
+    margin-top: 40px;
+    opacity: 0.6;
+    color: #2b2b2b;
+}
+
+.dkz-hidden {
+    display: none !important;
+}
+
+@keyframes dkzFadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Queries */
+
+/* Tablet & Intermediate (iPad, Galaxy Tab) */
+@media (max-width: 1024px) {
+    .dkz-auth-card {
+        padding: 35px;
+        max-width: 420px;
+    }
+}
+
+/* Phones (iPhone 12/14 Pro Max, Large Phones) */
+@media (max-width: 480px) {
+    .dkz-auth__bgVideo {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 110%;
+        object-position: center top;
+        transform: translateY(-5%);
+    }
+
+    .dkz-auth {
+        padding: 12px;
+        align-items: center;
+        justify-content: center;
+        padding-top: 0;
+    }
+
+    .dkz-auth-card {
+        padding: 22px 18px;
+        border-radius: 18px;
+        width: 100%;
+        max-width: 360px;
+        box-sizing: border-box;
+    }
+
+    .dkz-auth-title {
+        font-size: 24px;
+    }
+
+    .dkz-auth-subtitle {
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+
+    .dkz-auth-input-group input {
+        padding: 12px 12px 12px 40px;
+        font-size: 13px;
+    }
+
+    .dkz-auth-btn-primary {
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    .dkz-auth-creator {
+        margin-top: 30px;
+    }
+}
+
+/* iPhone XR / 12 Pro Max / 14 Pro Max: wider centered card */
+@media (max-width: 430px) and (min-width: 390px) {
+    .dkz-auth-page {
+        min-height: 100svh;
+    }
+
+    .dkz-auth {
+        min-height: 100svh;
+        height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: calc(10px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));
+    }
+
+    .dkz-auth-container {
+        margin: 0;
+        max-width: none;
+        width: 100%;
+    }
+
+    .dkz-auth-card {
+        width: calc(100vw - 48px);
+        max-width: none;
+        padding: 36px 28px;
+        border-radius: 24px;
+        box-sizing: border-box;
+        margin: 0 auto;
+    }
+}
+
+/* Very Small Phones (iPhone SE, small heights) */
+@media (max-width: 360px) {
+    .dkz-auth-card {
+        padding: 20px 16px;
+    }
+
+    .dkz-auth-header-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .dkz-auth-lang-selector {
+        align-self: flex-end;
+    }
+}
+
+/* Landscape orientation or very short screens */
+@media (max-height: 500px) {
+    .dkz-auth {
+        align-items: center;
+        justify-content: center;
+        padding-top: 0;
+    }
+
+    .dkz-auth-card {
+        padding: 20px;
+    }
+
+    .dkz-auth-subtitle {
+        margin-bottom: 16px;
+    }
+
+    .dkz-auth-creator {
+        margin-top: 20px;
+    }
+}

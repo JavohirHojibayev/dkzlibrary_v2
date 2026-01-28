@@ -1,0 +1,13 @@
+[Unit]
+Description=Gunicorn instance to serve DKZlibrary
+After=network.target
+
+[Service]
+User=root
+Group=root
+WorkingDirectory=/var/www/dkzlibrary/backend
+Environment="PATH=/var/www/dkzlibrary/backend/.venv/bin"
+ExecStart=/var/www/dkzlibrary/backend/.venv/bin/gunicorn -c deploy/gunicorn_conf.py app.main:app
+
+[Install]
+WantedBy=multi-user.target

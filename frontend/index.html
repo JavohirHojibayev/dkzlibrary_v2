@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DKZcloud</title>
+
+  <!-- Auth Guard -->
+  <script>
+    if (localStorage.getItem('dkz_auth') !== '1') {
+      window.location.replace('auth.html');
+    }
+  </script>
+
+  <!-- Google Fonts: Roboto (Classic Google Drive look) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Phosphor Icons (Lightweight, clean icons) -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="share-modal.css">
+
+</head>
+
+<body>
+
+  <!-- Background Decoration -->
+  <div class="bg-shape shape-1"></div>
+  <div class="bg-shape shape-2"></div>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar glass-panel" id="sidebarDrawer">
+      <div class="logo-area" id="logo">
+        <img src="assets/images/logo.png" alt="DKZcloud" class="logo-img" draggable="false">
+      </div>
+
+
+
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active" id="nav-my-drive">
+          <i class="ph ph-files"></i>
+          <span data-i18n="nav_my_drive">My Drive</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-recent">
+          <i class="ph ph-clock"></i>
+          <span data-i18n="nav_recent">Recent</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-starred">
+          <i class="ph ph-star"></i>
+          <span data-i18n="nav_starred">Starred</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-trash">
+          <i class="ph ph-trash"></i>
+          <span data-i18n="nav_trash">Trash</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-storage">
+          <i class="ph ph-hard-drives"></i>
+          <span data-i18n="nav_storage">Storage</span>
+        </a>
+        <div class="storage-info">
+          <div class="storage-bar">
+            <div class="storage-used storage-used-75"></div>
+          </div>
+          <p>7.5 GB of 15 GB used</p>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="top-bar glass-panel">
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <i class="ph ph-list"></i>
+        </button>
+        <div class="search-bar">
+          <i class="ph ph-magnifying-glass"></i>
+          <input type="text" placeholder="Search in Drive" data-i18n-placeholder="search_placeholder">
+          <i class="ph ph-sliders-horizontal filter-icon"></i>
+        </div>
+
+
+        <!-- Theme Toggle -->
+        <button class="icon-btn theme-tgl-btn" id="themeTgl" aria-label="Switch to dark mode"
+          data-i18n-aria="aria_theme_toggle">
+          <i class="ph ph-sun" id="themeIcon"></i>
+        </button>
+
+        <!-- Language Switcher -->
+        <div class="language-select-container">
+          <button class="lang-btn" id="langTgl" aria-label="Select Language" aria-expanded="false"
+            aria-controls="langList">
+            <img src="assets/images/flags/gb.png" alt="English" class="flag-icon-img">
+            <i class="ph-bold ph-caret-down"></i>
+          </button>
+          <div class="lang-dropdown" id="langList">
+            <div class="lang-option" onclick="selectLang('en', 'assets/images/flags/gb.png', 'English')">
+              <span class="lang-name">English</span>
+              <img src="assets/images/flags/gb.png" alt="English" class="flag-icon-img">
+            </div>
+            <div class="lang-option" onclick="selectLang('uz', 'assets/images/flags/uz.png', 'O\'zbek')">
+              <span class="lang-name">O'zbek</span>
+              <img src="assets/images/flags/uz.png" alt="O'zbek" class="flag-icon-img">
+            </div>
+            <div class="lang-option" onclick="selectLang('ru', 'assets/images/flags/ru.png', 'Русский')">
+              <span class="lang-name">Русский</span>
+              <img src="assets/images/flags/ru.png" alt="Русский" class="flag-icon-img">
+            </div>
+          </div>
+        </div>
+
+        <div class="user-actions">
+          <div class="profile-container" id="profileContainer">
+            <button class="user-avatar" id="profileTgl" aria-label="Open profile menu" aria-expanded="false"
+              aria-controls="profileDropdown">U</button>
+
+            <div class="profile-dropdown hidden" id="profileDropdown">
+              <div class="profile-dropdown-card glass-panel">
+                <!-- User Profile Header -->
+                <div class="profile-menu-header">
+                  <div class="header-avatar-container">
+                    <!-- Placeholder for image if available, otherwise textual avatar -->
+                    <div class="header-avatar">U</div>
+                    <!-- We could add back the camera button if critical, but the design shows a clean avatar -->
+                  </div>
+                  <div class="header-info">
+                    <h3 class="user-name">User</h3>
+
+                  </div>
+                </div>
+
+                <!-- Divider removed -->
+
+                <!-- Menu Items -->
+                <ul class="profile-menu-list">
+                  <li id="folderAccessMenuItem" class="hidden">
+                    <a href="#" class="menu-action-item" id="folderAccessBtn">
+                      <i class="ph-fill ph-lock"></i>
+                      <span data-i18n="menu_folder_access">Folder Access</span>
+                    </a>
+                  </li>
+
+                  <li>
+                    <button class="menu-action-item text-danger" id="signOutBtn">
+                      <i class="ph-bold ph-sign-out"></i>
+                      <span data-i18n="sign_out">Logout</span>
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- File View -->
+      <div class="file-view-container">
+        <div class="view-header-sticky">
+          <div class="breadcrumb-area">
+            <div class="filter-wrapper header-filter">
+              <h2 id="headerDriveBtn" class="header-drive-btn">
+                <span data-i18n="header_my_drive">My Drive</span><i class="ph-bold ph-caret-down" id="headerCaret"></i>
+              </h2>
+              <div class="new-dropdown header-dropdown" id="headerDropdown">
+                <div class="menu-item" data-action="new-folder">
+                  <div class="menu-item-left">
+                    <i class="ph ph-folder-plus"></i>
+                    <span data-i18n="menu_new_folder">New folder</span>
+                  </div>
+                </div>
+                <div class="menu-item" data-action="file-upload">
+                  <div class="menu-item-left">
+                    <i class="ph ph-file-arrow-up"></i>
+                    <span data-i18n="menu_file_upload">File upload</span>
+                  </div>
+                </div>
+                <div class="menu-item" data-action="folder-upload">
+                  <div class="menu-item-left">
+                    <i class="ph ph-folder-notch"></i>
+                    <span data-i18n="menu_folder_upload">Folder upload</span>
+                  </div>
+                </div>
+                <div class="menu-item" data-action="camera-upload">
+                  <div class="menu-item-left">
+                    <i class="ph ph-camera"></i>
+                    <span data-i18n="menu_camera_upload">Upload from camera</span>
+                  </div>
+                </div>
+                <div class="menu-separator"></div>
+                <div class="menu-item" data-action="new-document">
+                  <div class="menu-item-left">
+                    <i class="ph-fill ph-file-doc icon-blue"></i>
+                    <span data-i18n="menu_new_document">New Document</span>
+                  </div>
+                </div>
+                <div class="menu-item" data-action="new-excel">
+                  <div class="menu-item-left">
+                    <i class="ph-fill ph-file-xls icon-green-dark"></i>
+                    <span data-i18n="menu_new_excel">New Document</span>
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+            <div class="toolbar-actions">
+
+              <div class="toolbar-filters-group">
+                <div class="filter-wrapper">
+                  <button class="filter-btn" id="sortBtn">
+                    <span data-i18n="sort_az">A - Z</span>
+                    <i class="ph-bold ph-caret-down"></i>
+                  </button>
+                  <div class="filter-dropdown" id="sortDropdown">
+                    <div class="dropdown-header" data-i18n="sort_by">Sort by</div>
+                    <div class="dropdown-item active">
+                      <i class="ph ph-sort-ascending"></i>
+                      <span data-i18n="sort_az">A - Z</span>
+                    </div>
+                    <div class="dropdown-item">
+                      <i class="ph ph-sort-descending"></i>
+                      <span data-i18n="sort_za">Z - A</span>
+                    </div>
+                    <div class="dropdown-item">
+                      <i class="ph ph-clock-counter-clockwise"></i>
+                      <span data-i18n="sort_newest">Newest first</span>
+                    </div>
+                    <div class="dropdown-item">
+                      <i class="ph ph-clock"></i>
+                      <span data-i18n="sort_oldest">Oldest first</span>
+                    </div>
+                    <div class="dropdown-item">
+                      <i class="ph ph-arrow-fat-line-up"></i>
+                      <span data-i18n="sort_biggest">Biggest first</span>
+                    </div>
+                    <div class="dropdown-item">
+                      <i class="ph ph-arrow-fat-line-down"></i>
+                      <span data-i18n="sort_smallest">Smallest first</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="filter-wrapper">
+                  <button class="filter-btn" id="typeInputBtn">
+                    <span data-i18n="filter_type">Tur</span>
+                    <i class="ph-bold ph-caret-down"></i>
+                  </button>
+                  <div class="filter-dropdown type-dropdown" id="typeDropdown">
+                    <div class="dropdown-header" data-i18n="filter_type">Filter by type</div>
+                    <div class="dropdown-item active">
+                      <i class="ph-fill ph-squares-four icon-gray"></i>
+                      <span data-i18n="type_all">All</span>
+                    </div>
+                    <div class="dropdown-item">
+                      <i class="ph-fill ph-folder icon-blue"></i>
+                      <span data-i18n="type_folder">Folder</span>
+                    </div>
+                    <div class="dropdown-item">
+                      <i class="ph-fill ph-file-doc icon-blue"></i>
+                      <span data-i18n="type_word">Word</span>
+                    </div>
+                    <div class="dropdown-item">
+                      <i class="ph-fill ph-file-xls icon-green"></i>
+                      <span data-i18n="type_excel">Excel</span>
+                    </div>
+                    <div class="dropdown-item">
+                      <i class="ph-fill ph-file-pdf icon-red"></i>
+                      <span data-i18n="type_pdf">Pdf</span>
+                    </div>
+                    <div class="dropdown-item">
+                      <i class="ph-fill ph-file-ppt icon-yellow"></i>
+                      <span data-i18n="type_ppt">Ppt</span>
+                    </div>
+                    <div class="dropdown-item">
+                      <i class="ph-fill ph-image icon-red"></i>
+                      <span data-i18n="type_image">Image</span>
+                    </div>
+                    <div class="dropdown-item">
+                      <i class="ph-fill ph-film-strip icon-red"></i>
+                      <span data-i18n="type_video">Movie</span>
+                    </div>
+                    <div class="dropdown-item">
+                      <i class="ph-fill ph-file-archive icon-gray"></i>
+                      <span data-i18n="type_archive">Archive</span>
+                    </div>
+                    <div class="dropdown-item">
+                      <i class="ph-fill ph-file-text icon-gray"></i>
+                      <span data-i18n="type_txt">Txt</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button class="toolbar-btn danger hidden" id="emptyTrashBtn" data-i18n-aria="aria_empty_trash"
+                aria-label="Empty trash">
+                <i class="ph ph-trash"></i>
+                <span data-i18n="empty_trash">Empty trash</span>
+              </button>
+              <div class="view-toggles" id="viewToggles">
+                <button class="icon-btn active" id="viewListBtn" aria-label="List view">
+                  <i class="ph ph-list-dashes"></i>
+                </button>
+                <button class="icon-btn" id="viewGridBtn" aria-label="Grid view">
+                  <i class="ph ph-grid-four"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="breadcrumb-line" class="dkz-bc-container"></div>
+          <div id="bulk-bar" class="bulk-bar hidden"></div>
+
+          <!-- File List Header -->
+          <div class="file-list-header">
+            <div class="col-name" data-i18n="col_name">Name</div>
+            <div class="col-date" data-i18n="col_date">Last modified</div>
+            <div class="col-size" data-i18n="col_size">File size</div>
+            <div class="col-actions"></div>
+          </div>
+        </div>
+
+        <!-- File List Container -->
+        <div id="file-list" class="file-list">
+          <!-- Files will be injected here by JS -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Sidebar Overlay for mobile -->
+  <div id="sidebarOverlay" class="sidebar-overlay hidden"></div>
+
+  <!-- Drag & Drop Overlay -->
+  <div id="drop-zone" class="drop-overlay glass-panel hidden">
+    <div class="drop-content">
+      <i class="ph-duotone ph-upload-simple"></i>
+      <h3 data-i18n="drop_text">Drop files to upload</h3>
+    </div>
+  </div>
+
+  <!-- Details Drawer (Right Sidebar) -->
+  <aside id="details-drawer" class="details-drawer glass-panel hidden">
+    <div class="details-header">
+      <h3 data-i18n="details_title">Details</h3>
+      <button class="icon-btn" id="close-details" aria-label="Close details">
+        <i class="ph ph-x"></i>
+      </button>
+    </div>
+    <div id="details-content" class="details-content">
+      <!-- Injected via JS -->
+    </div>
+  </aside>
+
+  <!-- Action Context Menu (Floating Panel) -->
+  <div id="action-panel" class="action-panel hidden">
+    <ul class="action-list">
+      <li data-action="rename">
+        <i class="ph ph-pencil-simple"></i>
+        <span data-i18n="action_rename">Rename</span>
+      </li>
+      <li data-action="select" id="action-select">
+        <i class="ph ph-check-square" id="select-icon"></i>
+        <span id="select-text" data-i18n="action_select">Select</span>
+      </li>
+      <li data-action="clear-selection" id="action-clear-selection" class="hidden">
+        <i class="ph ph-x-square"></i>
+        <span data-i18n="action_clear_selection">Clear selection</span>
+      </li>
+      <li data-action="starred" id="star-action-item">
+        <i class="ph ph-star" id="star-icon"></i>
+        <span id="star-text" data-i18n="add_to_starred">Add to Starred</span>
+      </li>
+      <li data-action="share">
+        <i class="ph ph-share-network"></i>
+        <span data-i18n="action_share">Share</span>
+      </li>
+      <li data-action="download">
+        <i class="ph ph-download-simple"></i>
+        <span data-i18n="action_download">Download</span>
+      </li>
+      <li class="separator"></li>
+      <li data-action="delete" class="danger" id="action-delete">
+        <i class="ph ph-trash"></i>
+        <span data-i18n="action_delete" id="delete-text">Move to trash</span>
+      </li>
+      <li data-action="restore" id="action-restore" class="hidden">
+        <i class="ph ph-arrow-u-up-left"></i>
+        <span data-i18n="action_restore">Restore</span>
+      </li>
+      <li data-action="permanent-delete" id="action-permanent-delete" class="danger hidden">
+        <i class="ph ph-x-circle"></i>
+        <span data-i18n="action_permanent_delete">Delete permanently</span>
+      </li>
+    </ul>
+  </div>
+
+
+
+
+  <!-- Profile Edit Modal -->
+  <div id="profileEditModal" class="modal-overlay hidden">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3 data-i18n="modal_edit_profile">Edit Profile</h3>
+        <button class="close-modal-btn" id="closeProfileModal" aria-label="Close profile editor">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="profile-upload-section">
+          <div class="large-avatar-preview" id="previewAvatar">U</div>
+          <label for="avatarInput" class="upload-btn">
+            <i class="ph ph-camera"></i>
+            <span data-i18n="change_photo">Change Photo</span>
+          </label>
+          <input type="file" id="avatarInput" accept="image/*" hidden>
+        </div>
+        <div class="input-group">
+          <label for="firstNameInput" data-i18n="label_first_name">First Name</label>
+          <input type="text" id="firstNameInput" value="User" data-i18n-placeholder="placeholder_first_name"
+            placeholder="Enter first name">
+        </div>
+        <div class="input-group">
+          <label for="lastNameInput" data-i18n="label_last_name">Last Name</label>
+          <input type="text" id="lastNameInput" data-i18n-placeholder="placeholder_last_name"
+            placeholder="Enter last name">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="cancelProfileEdit" data-i18n="btn_cancel">Cancel</button>
+        <button class="btn-save" id="saveProfileEdit" data-i18n="btn_save">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Folder Upload Input -->
+  <input type="file" id="folderInput" webkitdirectory directory multiple hidden>
+
+  <!-- File Upload Input (all file types) -->
+  <input type="file" id="fileInput" multiple hidden>
+
+
+  <div id="moveModal" class="modal-overlay hidden">
+    <div class="modal-card glass-panel move-modal-card">
+      <div class="modal-header">
+        <h3 id="move-modal-title" data-i18n="move_to">Move to...</h3>
+        <button class="close-modal-btn" onclick="closeMoveModal()" aria-label="Close move dialog">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+      <div class="modal-body move-modal-body">
+        <div id="move-folder-list" class="move-folder-list">
+          <!-- Folders list will be injected here -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeMoveModal()" data-i18n="cancel">Cancel</button>
+        <button class="btn-save" onclick="performBulkMove()" data-i18n="move_here">Move here</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Camera Modal - Fullscreen Modern Design -->
+  <div id="cameraModal" class="camera-fullscreen-modal hidden">
+    <!-- Fullscreen Camera Container -->
+    <div class="camera-container">
+      <!-- Top Bar with Close Button -->
+      <div class="camera-top-bar">
+        <button class="camera-close-btn" id="closeCameraModal" aria-label="Close camera">
+          <i class="ph ph-x"></i>
+        </button>
+        <h3 class="camera-title" data-i18n="camera_modal_title">Camera</h3>
+        <div class="camera-spacer-top"></div>
+      </div>
+
+      <!-- Camera Viewport - Full Screen -->
+      <div class="camera-viewport-fullscreen">
+        <video id="cameraVideo" autoplay muted></video>
+        <canvas id="cameraCanvas" class="hidden"></canvas>
+        <div id="cameraPreviewContainer" class="hidden">
+          <video id="previewVideo" controls class="hidden"></video>
+          <img id="previewImage" class="hidden" alt="Captured photo">
+        </div>
+
+        <!-- Focus indicator -->
+        <div class="camera-focus-indicator hidden" id="focusIndicator"></div>
+
+        <!-- Recording Timer -->
+        <div class="recording-timer hidden" id="recordingTimer">
+          <span class="recording-dot"></span>
+          <span class="recording-time">00:00</span>
+        </div>
+      </div>
+
+      <!-- Bottom Controls -->
+      <div class="camera-bottom-controls">
+        <!-- Mode Switcher -->
+        <div class="camera-mode-switch-modern">
+          <button class="mode-btn-modern active" id="modePhoto" data-mode="photo"
+            data-i18n="camera_photo">Photo</button>
+          <button class="mode-btn-modern" id="modeVideo" data-mode="video" data-i18n="camera_video">Video</button>
+          <div class="mode-slider"></div>
+        </div>
+
+        <!-- Main Controls Row -->
+        <div class="camera-main-controls">
+          <!-- Switch Camera Button - Left side -->
+          <button id="switchCameraBtn" class="camera-flip-btn-bottom" aria-label="Switch camera">
+            <i class="ph ph-camera-rotate"></i>
+          </button>
+
+          <!-- Capture Button -->
+          <button id="captureBtn" class="capture-btn-modern" aria-label="Capture">
+            <span class="capture-ring"></span>
+            <span class="capture-inner"></span>
+          </button>
+
+          <!-- Post Capture Actions -->
+          <div id="postCaptureActions" class="post-capture-actions hidden">
+            <button class="action-btn-retake" id="retakeBtn" aria-label="Retake">
+              <i class="ph ph-arrow-counter-clockwise"></i>
+            </button>
+            <button class="action-btn-upload" id="uploadCaptureBtn" aria-label="Upload">
+              <i class="ph ph-check"></i>
+            </button>
+          </div>
+
+          <!-- Empty spacer for balance -->
+          <div class="camera-spacer" id="captureSpacerRight"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editor Modal -->
+
+
+  <link rel="stylesheet" href="share-modal.css">
+
+  <!-- Upload Progress Window -->
+  <div id="upload-progress-container" class="upload-progress-container hidden">
+    <div class="upload-header">
+      <span class="upload-title" data-i18n="uploading_items">Uploading items...</span>
+      <div class="upload-controls">
+        <button class="icon-btn narrow" id="minimizeUploadBtn" aria-label="Minimize uploads">
+          <i class="ph ph-minus"></i>
+        </button>
+        <button class="icon-btn narrow" id="closeUploadBtn" aria-label="Close uploads">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+    </div>
+    <div class="upload-list" id="upload-list">
+      <!-- Upload items injected here -->
+    </div>
+  </div>
+
+  <!-- Download Progress Window -->
+  <div id="download-progress-container" class="download-progress-container hidden">
+    <div class="download-header">
+      <span class="download-title" data-i18n="downloading_items">Downloading...</span>
+      <div class="download-controls">
+        <button class="icon-btn narrow" id="minimizeDownloadBtn" aria-label="Minimize downloads">
+          <i class="ph ph-minus"></i>
+        </button>
+        <button class="icon-btn narrow" id="closeDownloadBtn" aria-label="Close downloads">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+    </div>
+    <div class="download-list" id="download-list">
+      <!-- Download items injected here -->
+    </div>
+  </div>
+
+  <div id="sh-modal" class="sh-modal hidden">
+    <div class="sh-content">
+      <div class="sh-header">
+        <h3>Share File</h3>
+        <button id="sh-close" class="sh-close-btn" aria-label="Close share dialog">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+      <div class="sh-body">
+        <div class="sh-file-info">
+          <div id="sh-icon" class="sh-icon"></div>
+          <span id="sh-filename" class="sh-filename">filename.txt</span>
+        </div>
+        <div class="sh-link-group">
+          <input type="text" id="sh-link-input" readonly placeholder="Loading...">
+          <button id="sh-copy-btn" class="sh-copy-btn">Copy</button>
+        </div>
+
+        <!-- App Grid (Simulated Native Sheet) -->
+        <div class="sh-actions hidden" id="sh-native-container">
+          <div class="sh-apps-grid">
+
+            <!-- Telegram -->
+            <button class="sh-app-item" id="btn-share-tg">
+              <div class="sh-app-icon bg-telegram"><i class="ph ph-telegram-logo"></i></div>
+              <span class="sh-app-label">Telegram</span>
+            </button>
+
+            <!-- WhatsApp -->
+            <button class="sh-app-item" id="btn-share-wa">
+              <div class="sh-app-icon bg-whatsapp"><i class="ph ph-whatsapp-logo"></i></div>
+              <span class="sh-app-label">WhatsApp</span>
+            </button>
+
+            <!-- Gmail -->
+            <button class="sh-app-item" id="btn-share-mail">
+              <div class="sh-app-icon bg-gmail"><i class="ph ph-envelope-simple"></i></div>
+              <span class="sh-app-label">Gmail</span>
+            </button>
+
+            <!-- Bluetooth -->
+            <button class="sh-app-item" id="btn-share-bt">
+              <div class="sh-app-icon bg-bluetooth"><i class="ph ph-bluetooth"></i></div>
+              <span class="sh-app-label">Bluetooth</span>
+            </button>
+
+            <!-- More/System (This shares FILE) -->
+            <button class="sh-app-item" id="sh-native-btn">
+              <div class="sh-app-icon bg-other"><i class="ph ph-dots-three-outline"></i></div>
+              <span class="sh-app-label">More</span>
+            </button>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

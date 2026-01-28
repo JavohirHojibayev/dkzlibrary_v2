@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DKZcloud - Edit Profile</title>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="settings.css">
+    <script defer src="config.js"></script>
+    <script defer src="settings.js"></script>
+</head>
+
+<body class="dkz-settings-page">
+    <div class="dkz-settings">
+        <div class="dkz-settings-container">
+            <div class="dkz-settings-card">
+                <!-- Header -->
+                <div class="dkz-settings-header">
+                    <h1 class="dkz-settings-title" data-i18n="edit_profile">Edit Profile</h1>
+                    <button class="dkz-settings-close" id="dkz-settings-close-btn" aria-label="Close">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Avatar Section -->
+                <div class="dkz-settings-avatar-row">
+                    <div class="dkz-settings-avatar">
+                        <span>J</span>
+                    </div>
+                    <button class="dkz-settings-link-btn" data-i18n="change_photo">Change Photo</button>
+                </div>
+
+                <!-- Form -->
+                <form id="dkz-settings-form" class="dkz-settings-form">
+                    <div class="dkz-settings-input-group">
+                        <label for="first-name" data-i18n="first_name">First Name</label>
+                        <input type="text" id="first-name" value="Jo'rabek" required>
+                    </div>
+
+                    <div class="dkz-settings-input-group">
+                        <label for="last-name" data-i18n="last_name">Last Name</label>
+                        <input type="text" id="last-name" value="Nazarov" required>
+                    </div>
+
+                    <div id="settings-message" class="dkz-settings-info"></div>
+
+                    <!-- Actions -->
+                    <div class="dkz-settings-actions">
+                        <button type="button" class="dkz-settings-btn-cancel" id="dkz-cancel-btn"
+                            data-i18n="btn_cancel">Cancel</button>
+                        <button type="submit" class="dkz-settings-btn-save" data-i18n="btn_save">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

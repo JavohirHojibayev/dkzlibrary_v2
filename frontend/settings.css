@@ -1,0 +1,255 @@
+/* 
+   DKZcloud Settings Module Styles
+   Fully namespaced under .dkz-settings and .dkz-settings-page
+*/
+
+.dkz-settings-page {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    background: url('assets/auth/bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.dkz-settings-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%);
+    z-index: 0;
+}
+
+.dkz-settings {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.dkz-settings-container {
+    width: 100%;
+    max-width: 520px;
+    animation: dkzScaleIn 0.5s ease-out;
+}
+
+.dkz-settings-card {
+    background: rgba(255, 255, 255, 0.12);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    color: #ffffff;
+}
+
+/* Header */
+.dkz-settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.dkz-settings-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.dkz-settings-close {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+}
+
+.dkz-settings-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Avatar Section */
+.dkz-settings-avatar-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 16px;
+    border-radius: 16px;
+}
+
+.dkz-settings-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #bbd023 0%, #29a84d 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.dkz-settings-link-btn {
+    background: none;
+    border: none;
+    color: #bbd023;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: underline;
+    padding: 0;
+}
+
+.dkz-settings-link-btn:hover {
+    color: #29a84d;
+}
+
+/* Form Styles */
+.dkz-settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.dkz-settings-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dkz-settings-input-group label {
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.dkz-settings-input-group input {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: #ffffff;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+.dkz-settings-input-group input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.05);
+}
+
+/* Webkit Autofill fix - keeps input glassy */
+.dkz-settings-input-group input:-webkit-autofill,
+.dkz-settings-input-group input:-webkit-autofill:hover,
+.dkz-settings-input-group input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff;
+    -webkit-box-shadow: 0 0 0px 1000px rgba(255, 255, 255, 0.08) inset;
+    transition: background-color 5000s ease-in-out 0s;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+/* Actions */
+.dkz-settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.dkz-settings-btn-cancel {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.dkz-settings-btn-cancel:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.dkz-settings-btn-save {
+    background: linear-gradient(90deg, #bbd023 0%, #29a84d 100%);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.dkz-settings-btn-save:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.dkz-settings-info {
+    color: #bbd023;
+    font-size: 14px;
+    text-align: center;
+    min-height: 20px;
+}
+
+@keyframes dkzScaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .dkz-settings-card {
+        padding: 24px;
+        width: 92vw;
+    }
+
+    .dkz-settings-actions {
+        flex-direction: column-reverse;
+    }
+
+    .dkz-settings-btn-save,
+    .dkz-settings-btn-cancel {
+        width: 100%;
+    }
+}

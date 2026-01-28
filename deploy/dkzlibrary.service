@@ -1,0 +1,14 @@
+[Unit]
+Description=DKZlibrary Backend Service
+After=network.target postgresql.service
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/dkzlibrary/backend
+EnvironmentFile=/srv/dkzlibrary/backend/.env
+ExecStart=/srv/dkzlibrary/backend/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --timeout-keep-alive 7200
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
